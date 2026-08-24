@@ -56,45 +56,31 @@ window.ICBB_CURRICULUM = {
     trialDays: 14,
     windowsOnly: true,
     note: "Windows only \u2014 the Mac and web versions do not support Minitab's Assistant, which nearly every exercise uses. The trial is 14 days, so start it when you reach Module #10, not before. SSDSI endorses Excel's free Data Analysis Tools add-in as the alternative.",
-    firstNeeded: "MOD-10"
+    firstNeeded: "MOD-10",
+    required: false,
+    approvedAlternatives: {
+      note: "Minitab is not required for certification. SSDSI sanctions JASP (free, open source), Microsoft Excel with the Analysis ToolPak and Real Statistics add-ins, and Microsoft Copilot as alternatives. SSDSI's guidance on this covers Green Belt tools only \u2014 it does not include Design of Experiments."
+    }
   },
 
   /* The course runs one fictional case study throughout. */
   caseStudy: "PBJ Inc. \u2014 reducing the cost of making peanut butter and jelly sandwiches.",
 
   /* ------------------------------------------------------------------------
-     DEADLINE — still unresolved, and SSDSI's own materials now give THREE
-     different answers:
-
-       Green Belt Module #0    "180 calendar days from the day that you
-                                purchased your course"
-       Black Belt Module #1    "180 days from the end of the course"
-       SSDSI product page      "180 days of project mentorship"
-
-     Two of the three point at the project phase rather than at purchase,
-     which is the better reading for Andreas. But he is enrolled in the Fast
-     Track, not either standalone course, so none of these is authoritative.
-
-       mode "enrolment" — pessimistic, clock runs from purchase
-       mode "project"   — optimistic, clock starts at end of coursework
-       mode "unknown"   — show both, assert neither   <-- current
-
-     Once SSDSI answers, set mode, fill in the real start date, set
-     confirmed:true, and the dashboard stops hedging.
+     DEADLINE — confirmed by SSDSI. The 180-day certification window runs
+     from 4 August 2026, not from course completion.
      ---------------------------------------------------------------------- */
   deadline: {
-    mode: "unknown",
+    mode: "enrolment",
     days: 180,
-    confirmed: false,
-    enrolmentStart: "2026-04-22",
-    enrolmentStartIsGuess: true,
+    confirmed: true,
+    enrolmentStart: "2026-08-04",
     projectStart: null,
     extensions: {
       available: 2,
       daysEach: 90,
-      note: "Two 90-day extensions are available for a per-student fee \u2014 confirmed in both the Green Belt and Black Belt course materials. Up to 180 extra days."
-    },
-    caveat: "SSDSI's materials give three different answers for when the 180 days start."
+      note: "Two 90-day extensions remain available for a per-student fee. Up to 180 extra days."
+    }
   },
 
   modules: [
