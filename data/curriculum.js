@@ -45,7 +45,7 @@ window.ICBB_CURRICULUM = {
       "Improve: solutions must derive from the statistics, not from the FMEA alone",
       "Improve: must prove a statistically significant change in Y",
       "A Swim Lane process map is a required deliverable",
-      "Demonstrated competency in Design of Experiments (the mentor will help if the project does not suit DoE)",
+      "Design of Experiments (DOE) is mentor-supported, not a prerequisite to starting the project — Kevin Clay guides the DOE stage and can run the analysis directly if Minitab isn't available",
       "A Project Proposal worksheet must be submitted to Kevin Clay before the project starts"
     ]
   },
@@ -67,19 +67,23 @@ window.ICBB_CURRICULUM = {
   caseStudy: "PBJ Inc. \u2014 reducing the cost of making peanut butter and jelly sandwiches.",
 
   /* ------------------------------------------------------------------------
-     DEADLINE — confirmed by SSDSI. The 180-day certification window runs
-     from 4 August 2026, not from course completion.
+     DEADLINE — confirmed by SSDSI (25 August 2026). The 180-day
+     certification window runs from 4 August 2026, not from course
+     completion.
      ---------------------------------------------------------------------- */
   deadline: {
     mode: "enrolment",
     days: 180,
     confirmed: true,
+    confirmedOn: "2026-08-25",
     enrolmentStart: "2026-08-04",
     projectStart: null,
+    policyNote: "SSDSI's published Certification Policy states 180 days from purchase date for online courses. The 4 August 2026 anchor is a documented accommodation.",
     extensions: {
       available: 2,
       daysEach: 90,
-      note: "Two 90-day extensions remain available for a per-student fee. Up to 180 extra days."
+      feeEach: 250,
+      note: "Two 90-day extensions available at $250 each, up to 180 extra days. After two extensions, the course must be retaken at full fee."
     }
   },
 
