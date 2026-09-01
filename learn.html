@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn — Fast Track</title>
+<meta name="description" content="Green Belt reference: an expandable DMAIC timeline of every course tool, and 100 flashcards for self-testing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E9ECE6'/%3E%3Cpath d='M3 22 L10 14 L16 19 L22 8 L29 12' fill='none' stroke='%2321262A' stroke-width='2.5'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#E9ECE6; --panel:#E1E6DF; --graphite:#21262A;
+  --muted:#5C6560; --rule:#B4C4BB; --spec:#A6301F;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px;
+  --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --t-xs:12px; --t-sm:14px; --t-base:17px; --t-lg:21px; --t-xl:27px;
+  --maxw:1080px;
+}
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(180,196,187,.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180,196,187,.30) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--graphite); font-family:var(--body);
+  font-size:var(--t-base); line-height:1.6;
+}
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:var(--s6) var(--s4) var(--s9); }
+
+.mast{ border-bottom:2px solid var(--graphite); padding-bottom:var(--s4);
+  margin-bottom:var(--s6); display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:var(--s3); }
+.mast h1{ font-family:var(--display); font-size:var(--t-xl); line-height:1.1;
+  letter-spacing:-.02em; margin:0; }
+.mast .sub{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.10em;
+  text-transform:uppercase; color:var(--muted); margin:var(--s1) 0 0; }
+.mast nav{ font-family:var(--mono); font-size:var(--t-sm); display:flex; gap:var(--s4); }
+.mast nav a{ color:var(--muted); text-decoration:none;
+  border-bottom:1px solid var(--rule); padding-bottom:2px; }
+.mast nav a:hover{ color:var(--graphite); border-color:var(--graphite); }
+.mast nav a:focus-visible{ outline:2px solid var(--graphite); outline-offset:3px; }
+
+section{ margin-bottom:var(--s8); }
+h2{ font-family:var(--mono); font-size:var(--t-xs); font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  border-bottom:1px solid var(--rule); padding-bottom:var(--s2); margin:0 0 var(--s4); }
+p{ max-width:68ch; }
+.note{ font-size:var(--t-sm); color:var(--muted); }
+
+/* --- DMAIC timeline ------------------------------------------------------ */
+.timeline{ display:flex; gap:0; margin:var(--s5) 0 var(--s4); }
+.tl-seg{
+  flex:1; position:relative; cursor:pointer;
+  background:var(--paper); border:2px solid var(--graphite);
+  border-right-width:0;
+  padding:var(--s3) var(--s2) var(--s3) var(--s4);
+  min-height:64px;
+  font-family:var(--display);
+  text-align:left;
+  color:var(--graphite);
+}
+.tl-seg:last-child{ border-right-width:2px; }
+.tl-seg .letter{ font-size:var(--t-xl); line-height:1; display:block; letter-spacing:-.02em; }
+.tl-seg .pname{ font-family:var(--mono); font-size:var(--t-xs); color:var(--muted);
+  letter-spacing:.08em; text-transform:uppercase; display:block; margin-top:var(--s1); }
+.tl-seg:hover{ background:var(--panel); }
+.tl-seg:focus-visible{ outline:2px solid var(--graphite); outline-offset:2px; z-index:2; }
+.tl-seg[aria-expanded="true"]{ background:var(--graphite); }
+.tl-seg[aria-expanded="true"] .letter{ color:var(--paper); }
+.tl-seg[aria-expanded="true"] .pname{ color:var(--rule); }
+
+.phase-panel{ border:2px solid var(--graphite); border-top:none;
+  background:var(--panel); padding:var(--s5); }
+.phase-panel[hidden]{ display:none; }
+.phase-panel .modules{ font-family:var(--mono); font-size:var(--t-xs);
+  letter-spacing:.10em; text-transform:uppercase; color:var(--muted); margin:0 0 var(--s2); }
+.phase-panel .tagline{ font-family:var(--display); font-size:var(--t-lg);
+  letter-spacing:-.01em; margin:0 0 var(--s3); }
+.phase-panel .intro{ margin:0 0 var(--s4); font-size:var(--t-sm); }
+
+details.tool{ border-top:1px solid var(--rule); background:var(--paper); }
+details.tool:last-child{ border-bottom:1px solid var(--rule); }
+summary.tool-head{ cursor:pointer; list-style:none; min-height:44px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:var(--s3); padding:var(--s3) var(--s4); }
+summary.tool-head::-webkit-details-marker{ display:none; }
+summary.tool-head:hover{ background:var(--panel); }
+summary.tool-head:focus-visible{ outline:2px solid var(--graphite); outline-offset:-2px; }
+.tool-name{ font-family:var(--body); font-weight:600; font-size:var(--t-sm); }
+.tool-mark{ font-family:var(--mono); font-size:var(--t-xs); color:var(--muted); }
+details[open] .tool-mark::after{ content:"\2212"; }
+.tool-mark::after{ content:"+"; }
+.tool-body{ padding:0 var(--s4) var(--s4); font-size:var(--t-sm); }
+.tool-body dt{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.10em;
+  text-transform:uppercase; color:var(--muted); margin:var(--s3) 0 2px; }
+.tool-body dd{ margin:0; max-width:70ch; }
+
+/* --- flashcards ---------------------------------------------------------- */
+.deck-controls{ display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center;
+  margin-bottom:var(--s4); }
+.chipbtn{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.06em;
+  text-transform:uppercase; border:1px solid var(--rule); background:var(--paper);
+  color:var(--muted); padding:var(--s2) var(--s3); cursor:pointer; min-height:36px; }
+.chipbtn:hover{ border-color:var(--graphite); color:var(--graphite); }
+.chipbtn[aria-pressed="true"]{ background:var(--graphite); color:var(--paper);
+  border-color:var(--graphite); }
+.chipbtn:focus-visible{ outline:2px solid var(--graphite); outline-offset:2px; }
+.deck-count{ font-family:var(--mono); font-size:var(--t-xs); color:var(--muted);
+  margin-left:auto; letter-spacing:.06em; }
+
+.card{
+  border:2px solid var(--graphite); background:var(--paper);
+  min-height:280px; padding:var(--s6);
+  display:flex; flex-direction:column; justify-content:center;
+  cursor:pointer; width:100%; text-align:left;
+  font-family:var(--body); color:var(--graphite);
+}
+.card:focus-visible{ outline:2px solid var(--graphite); outline-offset:3px; }
+.card .side-label{ font-family:var(--mono); font-size:var(--t-xs);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  margin-bottom:var(--s3); display:flex; justify-content:space-between; gap:var(--s3); }
+.card .face{ font-size:var(--t-lg); line-height:1.5; max-width:64ch; }
+.card.showing-back{ background:var(--panel); }
+.card.showing-back .face{ font-size:var(--t-base); }
+.card .hint{ margin-top:var(--s4); font-family:var(--mono); font-size:var(--t-xs);
+  color:var(--muted); }
+
+.deck-nav{ display:flex; gap:var(--s2); margin-top:var(--s3); flex-wrap:wrap; }
+.deck-nav button{ font-family:var(--mono); font-size:var(--t-sm);
+  border:1px solid var(--graphite); background:var(--paper); color:var(--graphite);
+  padding:var(--s2) var(--s4); cursor:pointer; min-height:44px; }
+.deck-nav button:hover{ background:var(--panel); }
+.deck-nav button:focus-visible{ outline:2px solid var(--graphite); outline-offset:2px; }
+.deck-nav .primary{ background:var(--graphite); color:var(--paper); }
+
+.state-box{ background:var(--panel); border-left:3px solid var(--spec); padding:var(--s5); }
+.state-box h3{ font-family:var(--display); font-size:var(--t-lg); margin:0 0 var(--s2); }
+.state-box p{ margin:0; font-size:var(--t-sm); }
+
+footer{ border-top:2px solid var(--graphite); margin-top:var(--s8);
+  padding-top:var(--s4); font-family:var(--mono); font-size:var(--t-xs);
+  color:var(--muted); letter-spacing:.06em; }
+
+@media (max-width:640px){
+  .wrap{ padding:var(--s5) var(--s3) var(--s8); }
+  .timeline{ flex-direction:column; }
+  .tl-seg{ border-right-width:2px; border-bottom-width:0; }
+  .tl-seg:last-child{ border-bottom-width:2px; }
+  .card{ padding:var(--s5); min-height:240px; }
+  .card .face{ font-size:var(--t-base); }
+}
+@media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <header class="mast">
+    <div>
+      <h1>Learn</h1>
+      <p class="sub">Green Belt &middot; tools &amp; self-test</p>
+    </div>
+    <nav>
+      <a href="index.html">Study log</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </header>
+
+  <div id="app"></div>
+
+  <footer>
+    Timeline: click a phase to open its tools. Cards: click to flip, arrow keys to move, S to shuffle.
+  </footer>
+
+</main>
+
+<script src="data/learn.js"></script>
+
+<script>
+(function(){
+  var app = document.getElementById('app');
+
+  if (!window.ICBB_LEARN) {
+    app.innerHTML = '<div class="state-box"><h3>The data file did not load</h3>' +
+      '<p>This page needs <code>data/learn.js</code> next to it.</p></div>';
+    return;
+  }
+
+  var L = window.ICBB_LEARN;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---------------- timeline ---------------- */
+  var html = '<section><h2>The DMAIC roadmap \u2014 every Green Belt tool, by phase</h2>';
+  html += '<p class="note">Click a phase. Each tool opens with what it is, when to reach for it, and \u2014 for the statistical methods \u2014 the decision logic for applying it.</p>';
+  html += '<div class="timeline" role="tablist" aria-label="DMAIC phases">';
+  L.phases.forEach(function(p, i){
+    html += '<button class="tl-seg" role="tab" id="tab-' + p.id + '" aria-controls="panel-' + p.id +
+      '" aria-expanded="false" data-phase="' + p.id + '">' +
+      '<span class="letter">' + p.id + '</span>' +
+      '<span class="pname">' + esc(p.name) + '</span></button>';
+  });
+  html += '</div>';
+  L.phases.forEach(function(p){
+    html += '<div class="phase-panel" id="panel-' + p.id + '" role="tabpanel" aria-labelledby="tab-' + p.id + '" hidden>';
+    html += '<p class="modules">' + esc(p.modules) + '</p>';
+    html += '<p class="tagline">' + esc(p.tagline) + '</p>';
+    html += '<p class="intro">' + esc(p.intro) + '</p>';
+    p.tools.forEach(function(t){
+      html += '<details class="tool"><summary class="tool-head">' +
+        '<span class="tool-name">' + esc(t.name) + '</span>' +
+        '<span class="tool-mark" aria-hidden="true"></span></summary>' +
+        '<div class="tool-body"><dl>' +
+        '<dt>What it is</dt><dd>' + esc(t.what) + '</dd>' +
+        '<dt>When to use it</dt><dd>' + esc(t.when) + '</dd>' +
+        '<dt>How to apply it</dt><dd>' + esc(t.how) + '</dd>' +
+        '</dl></div></details>';
+    });
+    html += '</div>';
+  });
+  html += '</section>';
+
+  /* ---------------- flashcards ---------------- */
+  html += '<section><h2>Self-test \u2014 ' + L.cards.length + ' cards</h2>';
+  html += '<div class="deck-controls" id="filters">' +
+    '<button class="chipbtn" data-f="all" aria-pressed="true">All</button>' +
+    L.phases.map(function(p){
+      var n = L.cards.filter(function(c){ return c.p === p.id; }).length;
+      return '<button class="chipbtn" data-f="' + p.id + '" aria-pressed="false">' +
+        p.name + ' \u00b7 ' + n + '</button>';
+    }).join('') +
+    '<span class="deck-count" id="deckcount"></span></div>';
+  html += '<button class="card" id="card" aria-live="polite"></button>';
+  html += '<div class="deck-nav">' +
+    '<button id="prev">&larr; Prev</button>' +
+    '<button id="flip" class="primary">Flip</button>' +
+    '<button id="next">Next &rarr;</button>' +
+    '<button id="shuffle">Shuffle</button></div>';
+  html += '</section>';
+
+  app.innerHTML = html;
+
+  /* ---------------- timeline behaviour ---------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tl-seg'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var open = tab.getAttribute('aria-expanded') === 'true';
+      tabs.forEach(function(t){
+        t.setAttribute('aria-expanded','false');
+        document.getElementById('panel-' + t.getAttribute('data-phase')).hidden = true;
+      });
+      if (!open) {
+        tab.setAttribute('aria-expanded','true');
+        document.getElementById('panel-' + tab.getAttribute('data-phase')).hidden = false;
+      }
+    });
+  });
+
+  /* ---------------- deck behaviour ---------------- */
+  var phaseName = {};
+  L.phases.forEach(function(p){ phaseName[p.id] = p.name; });
+
+  var deck = L.cards.slice();
+  var idx = 0, back = false, filter = 'all';
+
+  var cardEl = document.getElementById('card');
+  var countEl = document.getElementById('deckcount');
+
+  function pool(){
+    return filter === 'all' ? deck : deck.filter(function(c){ return c.p === filter; });
+  }
+  function render(){
+    var cards = pool();
+    if (!cards.length){ cardEl.innerHTML = '<span class="face">No cards in this filter.</span>'; return; }
+    if (idx >= cards.length) idx = 0;
+    if (idx < 0) idx = cards.length - 1;
+    var c = cards[idx];
+    cardEl.className = 'card' + (back ? ' showing-back' : '');
+    cardEl.innerHTML =
+      '<span class="side-label"><span>' + (back ? 'Answer' : 'Question') + '</span>' +
+      '<span>' + esc(phaseName[c.p]) + ' \u00b7 ' + esc(c.kind) + '</span></span>' +
+      '<span class="face">' + esc(back ? c.a : c.q) + '</span>' +
+      '<span class="hint">' + (back ? 'Click for the question' : 'Click to reveal the answer') + '</span>';
+    countEl.textContent = (idx + 1) + ' / ' + cards.length;
+  }
+  function flip(){ back = !back; render(); }
+  function move(d){ idx += d; back = false; render(); }
+  function shuffle(){
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+    }
+    idx = 0; back = false; render();
+  }
+
+  cardEl.addEventListener('click', flip);
+  document.getElementById('flip').addEventListener('click', flip);
+  document.getElementById('prev').addEventListener('click', function(){ move(-1); });
+  document.getElementById('next').addEventListener('click', function(){ move(1); });
+  document.getElementById('shuffle').addEventListener('click', shuffle);
+
+  document.getElementById('filters').addEventListener('click', function(e){
+    var b = e.target.closest('.chipbtn');
+    if (!b) return;
+    filter = b.getAttribute('data-f');
+    Array.prototype.forEach.call(document.querySelectorAll('.chipbtn'), function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    idx = 0; back = false; render();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowLeft') move(-1);
+    else if (e.key === 's' || e.key === 'S') shuffle();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
