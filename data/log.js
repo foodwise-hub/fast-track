@@ -40,8 +40,8 @@ window.ICBB_LOG = {
 
   /* What to do in the next one-hour block. */
   plan: {
-    nextUp: ["MOD-16"],
-    note: "Green Belt review, then a two-block refresher before Module #17. Sprint target: all coursework done by 22 Dec 2026."
+    nextUp: ["MOD-16", "MOD-09", "MOD-14", "MOD-02"],
+    note: "Green Belt review, then a two-block refresher: MOD-09 and MOD-14 first (DOE depends on them), then MOD-02. Sprint target: all coursework done by 22 Dec 2026."
   },
 
   /* One entry per one-hour block. */

@@ -78,7 +78,7 @@ window.ICBB_CURRICULUM = {
     enrolmentStart: "2026-08-04",
     enrolmentStartIsGuess: false,
     projectStart: null,
-    caveat: "Anchored to 4 Aug 2026 in SSDSI's written confirmation from the training coordinator; not in published policy. Two 90-day extensions available for a fee.",
+    caveat: "Project window runs from 4 Aug 2026 to 31 Jan 2027. Two 90-day extensions available for a fee.",
     policyNote: "SSDSI's published Certification Policy states 180 days from purchase date for online courses. The 4 August 2026 anchor is a documented accommodation.",
     extensions: {
       available: 2,

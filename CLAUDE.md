@@ -98,6 +98,7 @@ Read `data/log.js`. Under 150 words:
 
 - Which units are queued in `plan.nextUp`
 - Anything scored 1 or 2 untouched for 10+ days
+- Any Green Belt unit still below 3
 - Days remaining against units remaining — say plainly if he is off pace
 - One sprint pace line: units not yet watched vs days left until 22 Dec 2026
 - One sentence on what to watch for in today's material
@@ -168,6 +169,12 @@ units in course order. Update `milestones` when a gate changes state.
 **Step 6 — commit.** `git add -A && git commit -m "Block 7 — MSA" && git push`
 
 Then one honest sentence about the block. An observation, not encouragement.
+
+## Re-score pairings
+
+- Debriefing MOD-25, MOD-26 or MOD-27: also re-quiz and re-score MOD-05 and MOD-06.
+- Debriefing MOD-30: also re-quiz and re-score MOD-15.
+- MOD-03 and MOD-04 get re-scored during exam review.
 
 ## Worksheets
 
