@@ -8,7 +8,8 @@ window.ICBB_LOG = {
 
   /* Units marked complete in the SSDSI portal. Watched is not the same as
      learned — a unit only counts toward exam readiness once it scores 3. */
-  watched: ["MOD-02"],
+  watched: ["INTRO", "MOD-00", "MOD-01", "MOD-02", "MOD-03", "MOD-04", "MOD-05", "MOD-06", "MOD-07",
+            "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13", "MOD-14", "MOD-15"],
 
   /* Unit scores, set by Claude during debrief. Absent = 0. */
   scores: {
@@ -32,15 +33,15 @@ window.ICBB_LOG = {
 
   /* Milestone status: "todo" | "active" | "done" */
   milestones: {
-    coursework: { status: "active", note: "17 of 33 units touched — all Green Belt units now have a real score except MOD-02 (still just watched). MOD-15 scored 2, closing Green Belt on a gap: control-plan content (KPIV + reaction plan) never landed after three attempts, and the MOD-12 capability-vs-stability connection had to be supplied. Fifth block in a row where new material won over the stalled backlog. MOD-03/MOD-04 now 14 days stalled, MOD-05/MOD-06 12 days, MOD-09 7 days — five units plus MOD-02 unscored, all Green Belt, all before Black Belt content even starts." },
+    coursework: { status: "active", note: "Green Belt complete, 17 of 33 units." },
     exam:       { status: "todo",   note: "Locked until the coursework is done. Two attempts only." },
     project:    { status: "todo",   note: "Locked until the exam is passed. Scope it early anyway." }
   },
 
   /* What to do in the next one-hour block. */
   plan: {
-    nextUp: ["MOD-03", "MOD-04"],
-    note: "STALLED 14+ DAYS, fifth block flagged and deferred. Green Belt content is now fully covered (MOD-02 aside) — every unit left to study going forward is either this backlog or new Black Belt material (MOD-16 onward). There's no more 'next new module' reason left to defer this; it's this backlog or Black Belt next, his call. MOD-03/MOD-04 (charter scope-vs-SIPOC, red-input strategy), MOD-05/MOD-06 (TAKT time, Gemba risk), MOD-09 (mean/median, mean+3SD) still open."
+    nextUp: ["MOD-16"],
+    note: "Green Belt review, then a two-block refresher before Module #17. Sprint target: all coursework done by 22 Dec 2026."
   },
 
   /* One entry per one-hour block. */

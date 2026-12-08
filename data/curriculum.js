@@ -50,12 +50,12 @@ window.ICBB_CURRICULUM = {
     ]
   },
 
-  /* Software. Do not start the trial until Module #10. */
+  /* Software. The Minitab trial is used up. */
   software: {
     name: "Minitab",
     trialDays: 14,
     windowsOnly: true,
-    note: "Windows only \u2014 the Mac and web versions do not support Minitab's Assistant, which nearly every exercise uses. The trial is 14 days, so start it when you reach Module #10, not before. SSDSI endorses Excel's free Data Analysis Tools add-in as the alternative.",
+    note: "Minitab trial already used. SSDSI accepts JASP or Excel with Analysis ToolPak + Real Statistics. Use JASP for the Black Belt exercises.",
     firstNeeded: "MOD-10",
     required: false,
     approvedAlternatives: {
@@ -67,9 +67,8 @@ window.ICBB_CURRICULUM = {
   caseStudy: "PBJ Inc. \u2014 reducing the cost of making peanut butter and jelly sandwiches.",
 
   /* ------------------------------------------------------------------------
-     DEADLINE — confirmed by SSDSI (25 August 2026). The 180-day
-     certification window runs from 4 August 2026, not from course
-     completion.
+     DEADLINE — confirmed. Ends 31 Jan 2027: the 180-day certification
+     window runs from 4 August 2026, not from course completion.
      ---------------------------------------------------------------------- */
   deadline: {
     mode: "enrolment",
@@ -77,7 +76,9 @@ window.ICBB_CURRICULUM = {
     confirmed: true,
     confirmedOn: "2026-08-25",
     enrolmentStart: "2026-08-04",
+    enrolmentStartIsGuess: false,
     projectStart: null,
+    caveat: "Anchored to 4 Aug 2026 in SSDSI's written confirmation from the training coordinator; not in published policy. Two 90-day extensions available for a fee.",
     policyNote: "SSDSI's published Certification Policy states 180 days from purchase date for online courses. The 4 August 2026 anchor is a documented accommodation.",
     extensions: {
       available: 2,
@@ -104,7 +105,7 @@ window.ICBB_CURRICULUM = {
         { id: "MOD-07", n: 9,  name: "Cause & effect matrix", kind: "core", phase: "Measure", project: true },
         { id: "MOD-08", n: 10, name: "Failure mode and effects analysis", kind: "core", phase: "Measure", project: true },
         { id: "MOD-09", n: 11, name: "Basic statistics", kind: "core", phase: "Measure" },
-        { id: "MOD-10", n: 12, name: "Basic quality tools", kind: "core", phase: "Measure", flag: "First module that needs Minitab \u2014 start the 14-day trial here" },
+        { id: "MOD-10", n: 12, name: "Basic quality tools", kind: "core", phase: "Measure" },
         { id: "MOD-11", n: 13, name: "Measurement system analysis", kind: "core", phase: "Measure" },
         { id: "MOD-12", n: 14, name: "Capability analysis", kind: "core", phase: "Measure", project: true },
         { id: "MOD-13", n: 15, name: "t-tests, ANOVA and chi-squared", kind: "core", phase: "Analyze", project: true, flag: "Portal mislabels this as z-test. Also covers power & sample size, which overlaps MOD-17" },

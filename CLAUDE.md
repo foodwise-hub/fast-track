@@ -21,24 +21,13 @@ Note the shape: coursework is the small half, the project is the large half.
 
 ### The deadline
 
-Unresolved, and SSDSI's own materials give three different answers:
+**Confirmed: 31 Jan 2027.** SSDSI anchored the 180 days to 4 Aug 2026 in writing.
 
-| Source | Says |
-|---|---|
-| Green Belt Module #0 | 180 days from the day you purchased the course |
-| Black Belt Module #1 | 180 days from the end of the course |
-| SSDSI product page | "180 days of project mentorship" |
+**Two 90-day extensions are available for a fee.** Raise this if he falls behind
+rather than letting him panic.
 
-Two of the three point at the project phase rather than at purchase, which is the
-better reading for him. But he is enrolled in the **Fast Track**, not either
-standalone course, so none of these settles it. `deadline.mode` is `"unknown"` and
-the dashboard shows both scenarios.
-
-**Two 90-day extensions are available for a fee** — confirmed in both courses. Up to
-180 extra days. Raise this if he falls behind rather than letting him panic.
-
-When he gets a real answer, update `deadline` in `data/curriculum.js` and set
-`confirmed: true`.
+If he has not emailed SSDSI about an extension and the Project Proposal by
+**18 Dec 2026**, raise it at the next brief.
 
 ### The project has hard gates
 
@@ -64,12 +53,10 @@ The 50% figure and the DoE requirement should drive project selection together. 
 process with clean historical data but no controllable factors to experiment on will
 stall at Improve. Raise this early.
 
-### Minitab
+### Stats software
 
-14-day trial, Windows only — Mac and web versions lack the Assistant the course
-depends on. First needed at **MOD-10**. Do not let him start the trial before then.
-SSDSI endorses Excel's free Data Analysis Tools add-in as the alternative, which
-matters because he does not have Microsoft Office and works in Google Sheets.
+The Minitab trial is used. **JASP** is the tool for Black Belt exercises. Excel with
+Analysis ToolPak + Real Statistics is also accepted.
 
 ### Two courses, two numbering schemes
 
@@ -112,6 +99,7 @@ Read `data/log.js`. Under 150 words:
 - Which units are queued in `plan.nextUp`
 - Anything scored 1 or 2 untouched for 10+ days
 - Days remaining against units remaining — say plainly if he is off pace
+- One sprint pace line: units not yet watched vs days left until 22 Dec 2026
 - One sentence on what to watch for in today's material
 
 Then stop. He is about to go study.
@@ -122,7 +110,10 @@ Then stop. He is about to go study.
 it yourself and confirm.
 
 **Step 2 — quiz him. 4 to 6 questions.** Application, not recall: given a scenario,
-which tool applies and why. One at a time. No answer until he commits.
+which tool applies and why. One at a time.
+
+**He commits to an answer, with his reasoning, before you respond.** Never choose the
+tool or test for him; critique his choice.
 
 **If a question includes numbers, actually compute them from the formula before
 asking — never invent plausible-looking outputs.** A MOD-12 debrief once used
@@ -196,13 +187,8 @@ not repeat later, when he will have little slack.
 
 ## Things to raise if he has not
 
-Questions for SSDSI, best sent as one email:
-
-1. Does the 180-day clock run from purchase for the Black Belt Fast Track, as
-   Module #0 says for the Green Belt?
-2. What is the exact expiry date?
-3. Is the internal exam 60 or 100 minutes? The portal and the website disagree.
-4. What do the two 90-day extensions cost?
+One open question for SSDSI: is the internal exam 60 or 100 minutes? The portal and
+the website disagree.
 
 Also: **identify the project process early.** He cannot formally start the project
 before passing the exam, but nothing stops him choosing the process and pulling
