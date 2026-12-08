@@ -21,7 +21,7 @@ Note the shape: coursework is the small half, the project is the large half.
 
 ### The deadline
 
-**Confirmed: 31 Jan 2027.** SSDSI anchored the 180 days to 4 Aug 2026 in writing.
+**Project window: 4 Aug 2026 to 31 Jan 2027.**
 
 **Two 90-day extensions are available for a fee.** Raise this if he falls behind
 rather than letting him panic.
@@ -165,6 +165,10 @@ real score.
 **Step 5 — set the next block.** Update `plan.nextUp` (2–3 units, one hour's worth)
 and `plan.note`. Priority: anything stalled below 3 for 10+ days, then the next
 units in course order. Update `milestones` when a gate changes state.
+
+**Exempt from the stalled rule:** MOD-03, MOD-04, MOD-05, MOD-06 and MOD-15 are
+re-scored through [Re-score pairings](#re-score-pairings) instead. Do not move them
+to the front for being stalled.
 
 **Step 6 — commit.** `git add -A && git commit -m "Block 7 — MSA" && git push`
 

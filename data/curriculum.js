@@ -67,19 +67,17 @@ window.ICBB_CURRICULUM = {
   caseStudy: "PBJ Inc. \u2014 reducing the cost of making peanut butter and jelly sandwiches.",
 
   /* ------------------------------------------------------------------------
-     DEADLINE — confirmed. Ends 31 Jan 2027: the 180-day certification
-     window runs from 4 August 2026, not from course completion.
+     DEADLINE — project window 4 Aug 2026 to 31 Jan 2027. Two 90-day
+     extensions available for a fee.
      ---------------------------------------------------------------------- */
   deadline: {
     mode: "enrolment",
     days: 180,
     confirmed: true,
-    confirmedOn: "2026-08-25",
     enrolmentStart: "2026-08-04",
     enrolmentStartIsGuess: false,
     projectStart: null,
     caveat: "Project window runs from 4 Aug 2026 to 31 Jan 2027. Two 90-day extensions available for a fee.",
-    policyNote: "SSDSI's published Certification Policy states 180 days from purchase date for online courses. The 4 August 2026 anchor is a documented accommodation.",
     extensions: {
       available: 2,
       daysEach: 90,
