@@ -9,7 +9,7 @@ window.ICBB_LOG = {
   /* Units marked complete in the SSDSI portal. Watched is not the same as
      learned — a unit only counts toward exam readiness once it scores 3. */
   watched: ["INTRO", "MOD-00", "MOD-01", "MOD-02", "MOD-03", "MOD-04", "MOD-05", "MOD-06", "MOD-07",
-            "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13", "MOD-14", "MOD-15"],
+            "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13", "MOD-14", "MOD-15", "MOD-16"],
 
   /* Unit scores, set by Claude during debrief. Absent = 0. */
   scores: {
@@ -26,22 +26,23 @@ window.ICBB_LOG = {
     "MOD-10": { s: 3, last: "2026-08-11", seen: ["2026-08-11"] },
     "MOD-11": { s: 3, last: "2026-08-15", seen: ["2026-08-15"] },
     "MOD-12": { s: 3, last: "2026-08-16", seen: ["2026-08-16"] },
-    "MOD-13": { s: 3, last: "2026-08-18", seen: ["2026-08-18"] },
-    "MOD-14": { s: 2, last: "2026-08-18", seen: ["2026-08-18"] },
-    "MOD-15": { s: 2, last: "2026-08-18", seen: ["2026-08-18"] }
+    "MOD-13": { s: 2, last: "2026-12-09", seen: ["2026-08-18", "2026-12-09"] },
+    "MOD-14": { s: 2, last: "2026-12-09", seen: ["2026-08-18", "2026-12-09"] },
+    "MOD-15": { s: 2, last: "2026-08-18", seen: ["2026-08-18"] },
+    "MOD-16": { s: 1, last: "2026-12-09", seen: ["2026-12-09"] }
   },
 
   /* Milestone status: "todo" | "active" | "done" */
   milestones: {
-    coursework: { status: "active", note: "Green Belt complete, 17 of 33 units." },
+    coursework: { status: "active", note: "18 of 33 units watched. Green Belt review (MOD-16) exposed that GB stats tool selection has not held after a four-month gap." },
     exam:       { status: "todo",   note: "Locked until the coursework is done. Two attempts only." },
     project:    { status: "todo",   note: "Locked until the exam is passed. Scope it early anyway." }
   },
 
   /* What to do in the next one-hour block. */
   plan: {
-    nextUp: ["MOD-16", "MOD-09", "MOD-14", "MOD-02"],
-    note: "Green Belt review, then a two-block refresher: MOD-09 and MOD-14 first (DOE depends on them), then MOD-02. Sprint target: all coursework done by 22 Dec 2026."
+    nextUp: ["MOD-13", "MOD-14", "MOD-17"],
+    note: "Green Belt terminology pass in chat (Andreas's plan), built around one rule: the data type of X and Y picks the tool. Cover MOD-13 and MOD-14 first, then watch MOD-17 (power & sample size, overlaps MOD-13). Don't let the refresher stop new units: 15 left, 13 days to the 22 Dec sprint target, which is no longer realistic. Decide on the first 90-day extension and email SSDSI by 18 Dec."
   },
 
   /* One entry per one-hour block. */
@@ -186,6 +187,18 @@ window.ICBB_LOG = {
       notes: "Closes out Green Belt content on a mixed note. Q2 landed with the right tool (X-bar & R for subgroup data) but the reasoning needed correction — reached for 'constant sample count' instead of the actual mechanism (multiple measurements per subgroup lets you compute a Range, separating within-day from day-to-day variation). Q1: honestly flagged not remembering the MOD-12 capability connection (stable ≠ capable) rather than guessing — good instinct, but the answer had to be supplied. Q3 took three attempts and never independently landed on what a Control Plan actually contains (KPIV monitoring + reaction plan — who does what if a parameter drifts); kept drifting toward adjacent Control-phase concepts (dashboards, visual controls) instead, and the answer was ultimately given directly.",
       units: [
         { id: "MOD-15", from: 0, to: 2 }
+      ]
+    },
+    {
+      n: 15,
+      date: "2026-12-09",
+      minutes: 30,
+      title: "Green Belt review",
+      notes: "First block after a four-month gap; Andreas said up front the terminology has not stuck. Q1 (does number of standards drive turnaround days, both continuous): chose a 1-sample t-test instead of regression; hypothesis shape and p<0.05 bar right, missed the R² >= 50% Analyze gate. Q2 (p=0.001, R²=31%, n=30): right verdict that it fails the gate, but called a low p-value a 'strong' relationship and described R² as '% of the data'; missed the next step (add inputs, multiple regression). R² still did not land until a 5-review worked example (total squared miss 184 vs 126.4, R²=31%); he then correctly mapped the flat-line guess to H0 and the regression line to Ha. Q3 (weekly subgroups of 5, Control phase): chose regression; X-bar & R and Control Plan contents (monitoring + reaction plan) given directly. Same two misses as the MOD-15 debrief in August. Q4 (share of incomplete applications, portal vs email): misread the categorical outcome as days and described comparing distributions; the answer is Chi-Squared / 2-proportion test. Pattern: tool selection by data type has not held. MOD-13 dropped 3 to 2 on Q1 and Q4. MOD-14 stays 2. MOD-15 (exempt, re-scored at MOD-30) not changed but clearly below 2 in practice.",
+      units: [
+        { id: "MOD-16", from: 0, to: 1 },
+        { id: "MOD-13", from: 3, to: 2 },
+        { id: "MOD-14", from: 2, to: 2 }
       ]
     }
   ]
