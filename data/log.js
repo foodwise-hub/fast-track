@@ -1,7 +1,7 @@
 /* ==========================================================================
    LOG — study history, unit scores, milestone status.
-   This is the ONLY data file that changes. Claude Code writes to it after
-   each debrief. Do not edit by hand.
+   This is the ONLY data file that changes. The claude.ai Project chat
+   writes to it after each debrief. Do not edit by hand.
    ========================================================================== */
 
 window.ICBB_LOG = {

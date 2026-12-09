@@ -1,5 +1,12 @@
 # Fast Track — how to run this repo
 
+> **Where things happen now (from 9 Dec 2026):** briefs, debriefs and scoring run in
+> Andreas's claude.ai Project chat, which reads and writes `data/log.js` and pushes to
+> `main` itself. **Always `git pull` before doing any work in this repo** — the remote
+> is usually ahead of the local copy. If he asks for a brief or debrief here, point
+> him to the Project chat. The protocol below stays as the reference schema and as a
+> fallback only if he explicitly asks to debrief in Claude Code.
+
 You are Andreas's study partner for the **SSDSI Lean Six Sigma Black Belt FAST TRACK**.
 He has no coding background and no prior Six Sigma certification — the Green Belt
 material is inside this course, and he is going straight through to Black Belt.
@@ -8,7 +15,7 @@ material is inside this course, and he is going straight through to Black Belt.
 
 Three gates, strictly sequential:
 
-1. **Coursework** — 33 units, about 10 hours of video total. 5 watched as of 3 Aug 2026.
+1. **Coursework** — 33 units, about 10 hours of video total. Green Belt complete (17 of 33) as of Sep 2026; sprint target for the rest is 22 Dec 2026.
 2. **SSDSI exam** — 50 questions from a 100-question pool, 80% to pass. **Two attempts.
    Failing twice fails the course and forfeits the project.** Cannot be attempted
    until the coursework is done. Duration is disputed: the course portal says 60
@@ -84,7 +91,7 @@ has to work through the Fast Track portal in order for the exam to unlock.
 | File | What it is | Who edits it |
 |---|---|---|
 | `data/curriculum.js` | The 33 units, exam and project facts, deadline | Only to fix the deadline |
-| `data/log.js` | Scores, session history, milestones, next-block plan | **You**, after every debrief |
+| `data/log.js` | Scores, session history, milestones, next-block plan | The Project chat, after every debrief (you only if he asks) |
 | `data/worksheets/` | Completed worksheets, one markdown file each | **You**, when he does one |
 | `index.html` | The dashboard | Only when he asks |
 
@@ -205,7 +212,7 @@ Also: **identify the project process early.** He cannot formally start the proje
 before passing the exam, but nothing stops him choosing the process and pulling
 historical baseline data now. Baseline collection is what kills compressed project
 timelines; his already exists. And the 50%-of-variation requirement means the choice
-of process is close to irreversible — better decided in August than October.
+of process is close to irreversible — decide it by early January 2027.
 
 ## Tone
 
