@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMAIC Guide — Fast Track</title>
+<meta name="description" content="Green Belt field guide: walk the DMAIC stages, the concepts in each, and every statistical tool with when to use it and worked examples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E9ECE6'/%3E%3Cpath d='M3 22 L10 14 L16 19 L22 8 L29 12' fill='none' stroke='%2321262A' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#E9ECE6; --panel:#E1E6DF; --graphite:#21262A;
+  --muted:#5C6560; --rule:#B4C4BB; --spec:#A6301F;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px;
+  --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --t-xs:12px; --t-sm:14px; --t-base:17px; --t-lg:21px; --t-xl:27px; --t-2xl:34px;
+  --maxw:1080px;
+}
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(180,196,187,.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180,196,187,.30) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--graphite); font-family:var(--body);
+  font-size:var(--t-base); line-height:1.6;
+}
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:var(--s6) var(--s4) var(--s9); }
+button{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--graphite); outline-offset:2px; }
+
+/* --- masthead (same as the other pages) ---------------------------------- */
+.mast{ border-bottom:2px solid var(--graphite); padding-bottom:var(--s4);
+  margin-bottom:var(--s6); display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:var(--s3); }
+.mast h1{ font-family:var(--display); font-size:var(--t-xl); line-height:1.1;
+  letter-spacing:-.02em; margin:0; }
+.mast .sub{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.10em;
+  text-transform:uppercase; color:var(--muted); margin:var(--s1) 0 0; }
+.mast nav{ font-family:var(--mono); font-size:var(--t-sm); display:flex; gap:var(--s4); }
+.mast nav a{ color:var(--muted); text-decoration:none;
+  border-bottom:1px solid var(--rule); padding-bottom:2px; }
+.mast nav a:hover{ color:var(--graphite); border-color:var(--graphite); }
+
+.label{ font-family:var(--mono); font-size:var(--t-xs); font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 var(--s3); }
+
+/* --- DMAIC flow ---------------------------------------------------------- */
+.flow{ display:grid; grid-template-columns:repeat(5,1fr); list-style:none;
+  padding:0; margin:0 0 var(--s7); }
+.flow li{ margin-left:-10px; }
+.flow li:first-child{ margin-left:0; }
+.step{
+  width:100%; min-height:96px; border:0; cursor:pointer; text-align:left;
+  background:var(--panel); color:var(--graphite);
+  padding:var(--s3) var(--s4) var(--s3) calc(var(--s4) + 14px);
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+  display:flex; flex-direction:column; justify-content:center; gap:2px;
+  transition:background .15s;
+}
+.flow li:first-child .step{ clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+  padding-left:var(--s4); }
+.step:hover{ background:#D6DDD5; }
+.step .ltr{ font-family:var(--display); font-size:var(--t-2xl); line-height:1; letter-spacing:-.03em; }
+.step .nm{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.10em; text-transform:uppercase; }
+.step .qq{ font-size:var(--t-xs); color:var(--muted); line-height:1.3; }
+.step.done{ background:#CBD5CC; }
+.step[aria-current="step"]{ background:var(--graphite); color:var(--paper); }
+.step[aria-current="step"] .qq{ color:var(--rule); }
+
+/* --- stage header -------------------------------------------------------- */
+.stage-head{ display:grid; grid-template-columns:1.4fr 1fr; gap:var(--s6); align-items:end;
+  margin-bottom:var(--s7); }
+.purpose{ font-family:var(--display); font-size:var(--t-xl); line-height:1.25;
+  letter-spacing:-.015em; margin:0; max-width:28ch; }
+.gate{ border-left:3px solid var(--spec); background:var(--paper); padding:var(--s3) var(--s4); }
+.gate .label{ color:var(--spec); margin-bottom:var(--s1); }
+.gate p{ margin:0; font-size:var(--t-sm); }
+
+/* --- concepts ------------------------------------------------------------ */
+.ideas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--s5) var(--s6); margin:0 0 var(--s7); padding:0; list-style:none; }
+.ideas li{ border-top:1px solid var(--rule); padding-top:var(--s3); }
+.ideas b{ display:block; font-family:var(--display); font-size:var(--t-base); letter-spacing:-.01em; margin-bottom:var(--s1); }
+.ideas span{ font-size:var(--t-sm); color:#3A4044; }
+
+/* --- tools --------------------------------------------------------------- */
+.tools{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:var(--s3);
+  margin:0 0 var(--s7); padding:0; list-style:none; }
+.tool{
+  width:100%; height:100%; text-align:left; cursor:pointer;
+  background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--graphite);
+  padding:var(--s4); display:flex; flex-direction:column; gap:var(--s2);
+  transition:transform .15s, box-shadow .15s;
+}
+.tool:hover{ transform:translateY(-2px); box-shadow:0 6px 0 -3px var(--rule); }
+.tool.later{ border-top-color:var(--rule); color:var(--muted); }
+.tool .tn{ font-family:var(--display); font-size:var(--t-base); line-height:1.25; letter-spacing:-.01em; }
+.tool .tw{ font-size:var(--t-sm); color:var(--muted); line-height:1.4; }
+.tool .more{ margin-top:auto; font-family:var(--mono); font-size:var(--t-xs); color:var(--muted); }
+.sig{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--spec); border:1px solid currentColor; padding:0 6px; align-self:flex-start; }
+
+/* --- pickers ------------------------------------------------------------- */
+.picker{ background:var(--panel); padding:var(--s5); margin:0 0 var(--s7);
+  display:grid; grid-template-columns:auto 1fr; gap:var(--s4) var(--s5); align-items:start; }
+.picker .num{ font-family:var(--display); font-size:var(--t-lg); line-height:1.2; color:var(--muted); }
+.picker .q{ font-weight:600; font-size:var(--t-sm); margin:0 0 var(--s2); }
+.chips{ display:flex; flex-wrap:wrap; gap:var(--s2); }
+.chip{ border:1px solid var(--graphite); background:var(--paper); padding:6px 12px; cursor:pointer;
+  font-size:var(--t-sm); line-height:1.3; min-height:36px; }
+.chip small{ display:block; font-family:var(--mono); font-size:11px; color:var(--muted); }
+.chip[aria-pressed="true"]{ background:var(--graphite); color:var(--paper); }
+.chip[aria-pressed="true"] small{ color:var(--rule); }
+.chip:disabled{ opacity:.35; cursor:default; }
+.answer{ grid-column:1 / -1; border-top:1px solid var(--rule); padding-top:var(--s4);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s2) var(--s4); min-height:44px; }
+.answer .res{ font-family:var(--display); font-size:var(--t-lg); letter-spacing:-.01em; }
+.answer .alt{ font-size:var(--t-sm); color:var(--muted); }
+.answer .go{ font-family:var(--mono); font-size:var(--t-sm); background:none; border:0;
+  border-bottom:1px solid var(--graphite); padding:0 0 1px; cursor:pointer; }
+.answer .wait{ font-size:var(--t-sm); color:var(--muted); }
+
+/* --- stage pager --------------------------------------------------------- */
+.pager{ display:flex; justify-content:space-between; gap:var(--s3); border-top:2px solid var(--graphite);
+  padding-top:var(--s4); }
+.pager button{ background:none; border:0; cursor:pointer; text-align:left; padding:var(--s2) 0; }
+.pager .dir{ display:block; font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.10em;
+  text-transform:uppercase; color:var(--muted); }
+.pager .to{ font-family:var(--display); font-size:var(--t-lg); letter-spacing:-.01em; }
+.pager .next{ margin-left:auto; text-align:right; }
+.pager button:hover .to{ text-decoration:underline; text-underline-offset:4px; }
+
+/* --- drawer -------------------------------------------------------------- */
+dialog{ border:0; padding:0; margin:0 0 0 auto; height:100vh; max-height:100vh;
+  width:min(560px,100vw); max-width:100vw; background:var(--paper); color:var(--graphite);
+  border-left:2px solid var(--graphite); }
+dialog::backdrop{ background:rgba(33,38,42,.35); }
+.dr{ height:100%; overflow-y:auto; padding:var(--s6) var(--s6) var(--s8); }
+.dr-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--s4); }
+.dr-top .label{ margin:0; }
+.x{ background:none; border:1px solid var(--rule); width:40px; height:40px; cursor:pointer; font-size:20px; line-height:1; }
+.x:hover{ border-color:var(--graphite); }
+.dr h2{ font-family:var(--display); font-size:var(--t-xl); line-height:1.15; letter-spacing:-.02em; margin:0 0 var(--s2); }
+.dr .ans{ font-size:var(--t-lg); line-height:1.4; margin:0 0 var(--s5); color:#3A4044; }
+.yx{ display:grid; grid-template-columns:auto 1fr; gap:var(--s1) var(--s3); margin:0 0 var(--s5);
+  font-size:var(--t-sm); padding:var(--s3) var(--s4); background:var(--panel); }
+.yx dt{ font-family:var(--mono); font-size:var(--t-xs); color:var(--muted); padding-top:2px; }
+.yx dd{ margin:0; font-weight:600; }
+.blk{ margin:0 0 var(--s5); }
+.blk p{ margin:0; font-size:var(--t-sm); }
+.ex{ border-top:1px solid var(--rule); padding:var(--s3) 0; }
+.ex b{ display:block; font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted); font-weight:500; margin-bottom:2px; }
+.ex p{ margin:0; font-size:var(--t-sm); }
+.warn{ border-left:3px solid var(--spec); padding:var(--s2) var(--s4); }
+.warn .label{ color:var(--spec); margin-bottom:var(--s1); }
+.warn p{ margin:0; font-size:var(--t-sm); }
+.dr-nav{ display:flex; justify-content:space-between; gap:var(--s3); margin-top:var(--s6);
+  border-top:1px solid var(--rule); padding-top:var(--s3); }
+.dr-nav button{ background:none; border:0; cursor:pointer; font-family:var(--mono);
+  font-size:var(--t-sm); color:var(--muted); padding:var(--s2) 0; }
+.dr-nav button:hover{ color:var(--graphite); }
+
+footer{ margin-top:var(--s7); font-family:var(--mono); font-size:var(--t-xs); color:var(--muted); letter-spacing:.06em; }
+
+/* --- narrow -------------------------------------------------------------- */
+@media (max-width:760px){
+  .stage-head{ grid-template-columns:1fr; gap:var(--s4); }
+  .step{ min-height:64px; padding-left:calc(var(--s2) + 14px); padding-right:var(--s3); align-items:center; }
+  .flow li:first-child .step{ padding-left:var(--s2); }
+  .step .qq, .step .nm{ display:none; }
+  .step .ltr{ font-size:var(--t-xl); }
+  .flow li{ margin-left:-8px; }
+  .purpose{ font-size:var(--t-lg); }
+  .picker{ grid-template-columns:1fr; padding:var(--s4); }
+  .picker .num{ display:none; }
+  .dr{ padding:var(--s5) var(--s4) var(--s7); }
+  .wrap{ padding:var(--s5) var(--s3) var(--s8); }
+}
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="mast">
+    <div>
+      <h1>DMAIC Guide</h1>
+      <p class="sub">Green Belt &middot; stages, concepts &amp; tools</p>
+    </div>
+    <nav>
+      <a href="index.html">Study log</a>
+      <a href="learn.html">Learn</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </header>
+
+  <ol class="flow" id="flow" aria-label="DMAIC stages"></ol>
+  <div id="stage"></div>
+
+  <footer>&larr; &rarr; move between stages. Tools marked <span style="color:var(--spec)">stats</span> are statistical methods.</footer>
+</main>
+
+<dialog id="drawer" aria-labelledby="dr-title"><div class="dr" id="dr"></div></dialog>
+
+<script src="data/guide.js"></script>
+<script>
+(function(){
+  var G = window.FT_GUIDE;
+  if (!G) { document.getElementById('stage').innerHTML = '<p>The data file data/guide.js did not load.</p>'; return; }
+  var S = G.stages, cur = 0;
+  var flow = document.getElementById('flow'), stage = document.getElementById('stage');
+  var drawer = document.getElementById('drawer'), dr = document.getElementById('dr');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function idx(id){ for (var i=0;i<S.length;i++) if (S[i].id===id) return i; return 0; }
+  function findTool(tid){ for (var i=0;i<S.length;i++) for (var j=0;j<S[i].tools.length;j++) if (S[i].tools[j].id===tid) return {s:i,t:j}; return null; }
+
+  /* flow bar */
+  flow.innerHTML = S.map(function(s,i){
+    return '<li><button class="step" data-i="'+i+'" aria-label="'+esc(s.name)+': '+esc(s.q)+'">' +
+      '<span class="ltr">'+s.letter+'</span><span class="nm">'+esc(s.name)+'</span><span class="qq">'+esc(s.q)+'</span></button></li>';
+  }).join('');
+  flow.addEventListener('click', function(e){ var b=e.target.closest('.step'); if (b) go(+b.dataset.i); });
+
+  function pickerHTML(kind){
+    if (kind==='test') {
+      var P=G.testPicker;
+      return '<section class="picker" id="pk" aria-label="Which test?">' +
+        '<span class="num">1</span><div><p class="q">What is Y, the outcome you measure?</p><div class="chips" data-k="y">' +
+          P.y.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false">'+esc(o.label)+'<small>'+esc(o.hint)+'</small></button>';}).join('') + '</div></div>' +
+        '<span class="num">2</span><div><p class="q">What is X, the input?</p><div class="chips" data-k="x">' +
+          P.x.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false" disabled>'+esc(o.label)+'</button>';}).join('') + '</div></div>' +
+        '<div class="answer" id="pk-out" aria-live="polite"><span class="wait">Pick Y first. The data type of Y decides most of the answer.</span></div></section>';
+    }
+    var C=G.chartPicker;
+    return '<section class="picker" id="pk" aria-label="Which control chart?">' +
+      '<span class="num">1</span><div><p class="q">What kind of data are you charting?</p><div class="chips" data-k="d">' +
+        C.data.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false">'+esc(o.label)+(o.hint?'<small>'+esc(o.hint)+'</small>':'')+'</button>';}).join('') + '</div></div>' +
+      '<span class="num">2</span><div><p class="q">How much per period?</p><div class="chips" data-k="n"><span class="wait" style="font-size:14px;color:var(--muted)">Choose the data type first.</span></div></div>' +
+      '<div class="answer" id="pk-out" aria-live="polite"><span class="wait">Two questions pick the chart.</span></div></section>';
+  }
+
+  function render(){
+    var s=S[cur];
+    Array.prototype.forEach.call(flow.querySelectorAll('.step'), function(b,i){
+      if (i===cur) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('done', i<cur);
+    });
+    var prev=S[cur-1], next=S[cur+1];
+    stage.innerHTML =
+      '<div class="stage-head"><div><p class="label">'+esc(s.name)+' &middot; '+esc(s.modules)+'</p>' +
+        '<p class="purpose">'+esc(s.purpose)+'</p></div>' +
+        '<div class="gate"><p class="label">Exit gate</p><p>'+esc(s.gate)+'</p></div></div>' +
+      (s.picker ? '<p class="label">'+(s.picker==='test'?'Which test?':'Which control chart?')+'</p>'+pickerHTML(s.picker) : '') +
+      '<p class="label">Key ideas</p><ul class="ideas">' +
+        s.concepts.map(function(c){return '<li><b>'+esc(c.t)+'</b><span>'+esc(c.d)+'</span></li>';}).join('') + '</ul>' +
+      '<p class="label">Tools</p><ul class="tools">' +
+        s.tools.map(function(t){
+          var later = !t.examples.length;
+          return '<li><button class="tool'+(later?' later':'')+'" data-t="'+t.id+'">' +
+            (t.stat?'<span class="sig">stats</span>':'') +
+            '<span class="tn">'+esc(t.name)+'</span><span class="tw">'+esc(t.when)+'</span>' +
+            '<span class="more">'+(later?'Black Belt':'Open →')+'</span></button></li>';
+        }).join('') + '</ul>' +
+      '<nav class="pager" aria-label="Stages">' +
+        (prev?'<button class="prev" data-i="'+(cur-1)+'"><span class="dir">&larr; Previous</span><span class="to">'+prev.letter+' &middot; '+esc(prev.name)+'</span></button>':'') +
+        (next?'<button class="next" data-i="'+(cur+1)+'"><span class="dir">Next &rarr;</span><span class="to">'+next.letter+' &middot; '+esc(next.name)+'</span></button>':'') +
+      '</nav>';
+    if (s.picker) wirePicker(s.picker);
+  }
+
+  stage.addEventListener('click', function(e){
+    var t=e.target.closest('.tool'); if (t){ openTool(t.dataset.t); return; }
+    var p=e.target.closest('.pager button'); if (p){ go(+p.dataset.i); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+
+  function wirePicker(kind){
+    var pk=document.getElementById('pk'), out=document.getElementById('pk-out'), sel={};
+    function press(group, btn){
+      Array.prototype.forEach.call(group.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c===btn?'true':'false'); });
+    }
+    pk.addEventListener('click', function(e){
+      var b=e.target.closest('.chip'); if (!b || b.disabled) return;
+      var group=b.parentNode, k=group.dataset.k; press(group,b); sel[k]=b.dataset.v;
+      if (kind==='test') {
+        if (k==='y') { Array.prototype.forEach.call(pk.querySelectorAll('[data-k="x"] .chip'), function(c){ c.disabled=false; }); }
+        if (sel.y && sel.x) {
+          var r=G.testPicker.result[sel.y+'|'+sel.x];
+          var name = r.tool ? S[findTool(r.tool).s].tools[findTool(r.tool).t].name : '';
+          out.innerHTML = (r.tool?'<span class="res">'+esc(name)+'</span>':'<span class="res">'+esc(r.note)+'</span>') +
+            (r.alt?'<span class="alt">Not normal? '+esc(r.alt)+'</span>':'') +
+            (r.tool && r.note?'<span class="alt">'+esc(r.note)+'</span>':'') +
+            (r.tool?'<button class="go" data-t="'+r.tool+'">Open the tool &rarr;</button>':'');
+        } else if (sel.y) { out.innerHTML='<span class="wait">Now the input.</span>'; }
+      } else {
+        if (k==='d') {
+          sel.n=null;
+          var opts=G.chartPicker.size[sel.d];
+          pk.querySelector('[data-k="n"]').innerHTML = opts.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false">'+esc(o.label)+'</button>';}).join('');
+          out.innerHTML='<span class="wait">Now the amount per period.</span>';
+        } else {
+          var o=G.chartPicker.size[sel.d].filter(function(x){return x.id===sel.n;})[0];
+          out.innerHTML='<span class="res">'+esc(o.chart)+'</span><button class="go" data-t="charts">See the worked examples &rarr;</button>';
+        }
+      }
+    });
+    out.addEventListener('click', function(e){ var g=e.target.closest('.go'); if (g) openTool(g.dataset.t); });
+  }
+
+  /* drawer */
+  var openId=null;
+  function openTool(tid){
+    var f=findTool(tid); if (!f) return;
+    var s=S[f.s], t=s.tools[f.t], list=s.tools, j=f.t;
+    openId=tid;
+    var prevT=list[j-1], nextT=list[j+1];
+    dr.innerHTML =
+      '<div class="dr-top"><p class="label">'+s.letter+' &middot; '+esc(s.name)+(t.stat?' &middot; <span style="color:var(--spec)">stats</span>':'')+'</p>' +
+        '<button class="x" id="dr-x" aria-label="Close">&times;</button></div>' +
+      '<h2 id="dr-title">'+esc(t.name)+'</h2>' +
+      '<p class="ans">'+esc(t.answers)+'</p>' +
+      (t.data?'<dl class="yx"><dt>Y</dt><dd>'+esc(t.data.y)+'</dd><dt>X</dt><dd>'+esc(t.data.x)+'</dd></dl>':'') +
+      '<div class="blk"><p class="label">When to use it</p><p>'+esc(t.when)+'</p></div>' +
+      '<div class="blk"><p class="label">How to read it</p><p>'+esc(t.read)+'</p></div>' +
+      (t.examples.length?'<div class="blk"><p class="label">'+(t.examples.length>1?'Examples':'Example')+'</p>' +
+        t.examples.map(function(x){return '<div class="ex"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p></div>';}).join('')+'</div>':'') +
+      '<div class="warn"><p class="label">Watch out</p><p>'+esc(t.watch)+'</p></div>' +
+      '<div class="dr-nav"><span>'+(prevT?'<button data-t="'+prevT.id+'">&larr; '+esc(prevT.name)+'</button>':'')+'</span>' +
+        '<span>'+(nextT?'<button data-t="'+nextT.id+'">'+esc(nextT.name)+' &rarr;</button>':'')+'</span></div>';
+    if (!drawer.open) drawer.showModal();
+    dr.scrollTop=0;
+    history.replaceState(null,'','#'+s.id+'/'+tid);
+  }
+  function closeTool(){ if (drawer.open) drawer.close(); }
+  drawer.addEventListener('close', function(){ openId=null; history.replaceState(null,'','#'+S[cur].id); });
+  drawer.addEventListener('click', function(e){
+    if (e.target===drawer) { closeTool(); return; }
+    if (e.target.closest('#dr-x')) { closeTool(); return; }
+    var n=e.target.closest('.dr-nav button'); if (n) openTool(n.dataset.t);
+  });
+
+  function go(i){ cur=Math.max(0,Math.min(S.length-1,i)); render(); history.replaceState(null,'','#'+S[cur].id); }
+
+  document.addEventListener('keydown', function(e){
+    if (drawer.open || e.target.closest('input,textarea')) return;
+    if (e.key==='ArrowRight') go(cur+1);
+    if (e.key==='ArrowLeft') go(cur-1);
+  });
+
+  /* start from the hash: #analyze or #analyze/t2 */
+  function fromHash(){
+    var h=(location.hash||'').slice(1).split('/');
+    var i=idx(h[0]||'define');
+    if (i!==cur || !stage.innerHTML) { cur=i; render(); }
+    if (h[1] && h[1]!==openId) openTool(h[1]);
+  }
+  window.addEventListener('hashchange', fromHash);
+  cur=-1; fromHash();
+})();
+</script>
+</body>
+</html>
