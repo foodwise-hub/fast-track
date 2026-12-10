@@ -91,6 +91,7 @@ has to work through the Fast Track portal in order for the exam to unlock.
 | File | What it is | Who edits it |
 |---|---|---|
 | `data/curriculum.js` | The 33 units, exam and project facts, deadline | Only to fix the deadline |
+| `data/schedule.js` | Due date for each Black Belt unit (to 15 Jan 2027); the dashboard flags overdue units | Only if he asks to reschedule |
 | `data/log.js` | Scores, session history, milestones, next-block plan | The Project chat, after every debrief (you only if he asks) |
 | `data/worksheets/` | Completed worksheets, one markdown file each | **You**, when he does one |
 | `index.html` | The dashboard | Only when he asks |
