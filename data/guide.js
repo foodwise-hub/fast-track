@@ -294,13 +294,19 @@ testPicker: {
     { id: "cont", label: "Continuous", hint: "days, hours, $" },
     { id: "attr", label: "Attribute", hint: "yes/no, category, count" }
   ],
+  xGroups: [
+    { id: "goal", label: "No X",      hint: "Y against a goal" },
+    { id: "attr", label: "Attribute", hint: "X is a category" },
+    { id: "cont", label: "Continuous", hint: "X is a number" },
+    { id: "many", label: "Several Xs", hint: "any mix" }
+  ],
   x: [
-    { id: "target", label: "One group vs a target", hint: "no X · Y vs a goal" },
-    { id: "two",    label: "Two separate groups", hint: "attribute · 2 categories" },
-    { id: "pair",   label: "Same cases, before & after", hint: "attribute · measured twice" },
-    { id: "three",  label: "Three or more groups", hint: "attribute · 3+ categories" },
-    { id: "num",    label: "A measured number", hint: "continuous · staff, hours, $" },
-    { id: "many",   label: "Several inputs", hint: "2+ Xs · any mix" }
+    { id: "target", g: "goal", label: "One group vs a target" },
+    { id: "two",    g: "attr", label: "Two separate groups" },
+    { id: "pair",   g: "attr", label: "Same cases, before & after" },
+    { id: "three",  g: "attr", label: "Three or more groups" },
+    { id: "num",    g: "cont", label: "A measured number", hint: "staff, hours, $" },
+    { id: "many",   g: "many", label: "Several inputs" }
   ],
   result: {
     "cont|target": { tool: "t1",     alt: "1-sample Wilcoxon / sign" },
