@@ -238,7 +238,7 @@ footer{ margin-top:var(--s7); font-family:var(--mono); font-size:var(--t-xs); co
         '<span class="num">1</span><div><p class="q">What is Y, the outcome you measure?</p><div class="chips" data-k="y">' +
           P.y.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false">'+esc(o.label)+'<small>'+esc(o.hint)+'</small></button>';}).join('') + '</div></div>' +
         '<span class="num">2</span><div><p class="q">What is X, the input?</p><div class="chips" data-k="x">' +
-          P.x.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false" disabled>'+esc(o.label)+'</button>';}).join('') + '</div></div>' +
+          P.x.map(function(o){return '<button class="chip" data-v="'+o.id+'" aria-pressed="false" disabled>'+esc(o.label)+(o.hint?'<small>'+esc(o.hint)+'</small>':'')+'</button>';}).join('') + '</div></div>' +
         '<div class="answer" id="pk-out" aria-live="polite"><span class="wait">Pick Y first. The data type of Y decides most of the answer.</span></div></section>';
     }
     var C=G.chartPicker;

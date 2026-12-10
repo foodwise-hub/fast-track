@@ -295,12 +295,12 @@ testPicker: {
     { id: "attr", label: "Attribute", hint: "yes/no, category, count" }
   ],
   x: [
-    { id: "target", label: "One group vs a target" },
-    { id: "two",    label: "Two separate groups" },
-    { id: "pair",   label: "Same cases, before & after" },
-    { id: "three",  label: "Three or more groups" },
-    { id: "num",    label: "A measured number" },
-    { id: "many",   label: "Several inputs" }
+    { id: "target", label: "One group vs a target", hint: "no X · Y vs a goal" },
+    { id: "two",    label: "Two separate groups", hint: "attribute · 2 categories" },
+    { id: "pair",   label: "Same cases, before & after", hint: "attribute · measured twice" },
+    { id: "three",  label: "Three or more groups", hint: "attribute · 3+ categories" },
+    { id: "num",    label: "A measured number", hint: "continuous · staff, hours, $" },
+    { id: "many",   label: "Several inputs", hint: "2+ Xs · any mix" }
   ],
   result: {
     "cont|target": { tool: "t1",     alt: "1-sample Wilcoxon / sign" },
