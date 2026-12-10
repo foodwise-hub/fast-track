@@ -153,6 +153,16 @@ summary.block-head:focus-visible{ outline:2px solid var(--graphite); outline-off
   letter-spacing: .04em;
   margin-top: 2px;
 }
+.unit-due{ grid-column:2 / -1; font-family:var(--mono); font-size:11px; color:var(--muted);
+  letter-spacing:.04em; margin-top:2px; }
+.unit-due b{ font-weight:400; }
+.unit-due.late b{ color:var(--spec); }
+.unit-due.ok b{ color:var(--graphite); }
+.sched{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s5); align-items:baseline;
+  font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.04em; color:var(--muted);
+  margin:0 0 var(--s4); max-width:none; }
+.sched strong{ color:var(--graphite); font-weight:500; }
+.sched .late{ color:var(--spec); }
 .unit-flag{
   grid-column: 2 / -1;
   font-size: var(--t-xs);
@@ -229,6 +239,7 @@ footer{ border-top:2px solid var(--graphite); margin-top:var(--s8); padding-top:
 
 <script src="data/curriculum.js"></script>
 <script src="data/log.js"></script>
+<script src="data/schedule.js"></script>
 
 <script>
 (function () {
@@ -296,6 +307,23 @@ footer{ border-top:2px solid var(--graphite); margin-top:var(--s8); padding-top:
 
   document.getElementById('mast-count').textContent =
     sessions.length + (sessions.length === 1 ? ' block logged' : ' blocks logged');
+
+  /* --- schedule (data/schedule.js) -------------------------------------- */
+  var SCH = window.FT_SCHEDULE || { due:{} };
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtDay(iso){ var d = new Date(iso+'T12:00:00');
+    return DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function isDone(id){ return watched.indexOf(id) > -1 || scoreOf(id) > 0; }
+  /* 'done' | 'late' | 'today' | 'soon' | 'later' | null */
+  function dueState(id){
+    var iso = SCH.due[id]; if (!iso) return null;
+    if (isDone(id)) return 'done';
+    var d = daysSince(iso);
+    if (d > 0) return 'late';
+    if (d === 0) return 'today';
+    return d >= -3 ? 'soon' : 'later';
+  }
 
   var nameById = {};
   allUnits.forEach(function(u){ nameById[u.id] = u.name; });
@@ -397,6 +425,19 @@ footer{ border-top:2px solid var(--graphite); margin-top:var(--s8); padding-top:
 
   /* --- units ------------------------------------------------------------- */
   html += '<section><h2>Course units</h2>';
+  var schedIds = Object.keys(SCH.due);
+  if (schedIds.length) {
+    var late = schedIds.filter(function(id){ return dueState(id) === 'late'; });
+    var nextId = schedIds.filter(function(id){ return !isDone(id); })
+      .sort(function(a,b){ return SCH.due[a] < SCH.due[b] ? -1 : 1; })[0];
+    var doneN = schedIds.filter(isDone).length;
+    html += '<p class="sched"><span>Black Belt schedule &middot; finish by <strong>' + fmtDay(SCH.finishBy) + '</strong></span>' +
+      '<span><strong>' + doneN + '/' + schedIds.length + '</strong> watched</span>' +
+      (late.length ? '<span class="late">' + late.length + ' overdue: ' + late.map(esc).join(', ') + '</span>'
+                   : '<span>On schedule</span>') +
+      (nextId ? '<span>Next: <strong>' + esc(nextId) + '</strong> due ' + fmtDay(SCH.due[nextId]) + '</span>' : '') +
+      '</p>';
+  }
   CUR.modules.forEach(function(m){
     var c = [0,0,0,0];
     m.units.forEach(function(u){ c[scoreOf(u.id)]++; });
@@ -433,8 +474,19 @@ footer{ border-top:2px solid var(--graphite); margin-top:var(--s8); padding-top:
           '<i class="' + (s>=3?'on':'') + '"></i>' +
           '<span class="sr">' + (CUR.scale[s] ? CUR.scale[s].label.toLowerCase() : '') + '</span>' +
         '</span>' +
+        (function(){
+          var st = dueState(u.id); if (!st) return '';
+          var iso = SCH.due[u.id], txt, cls = '';
+          if (st === 'done') { txt = 'Scheduled ' + fmtDay(iso) + ' \u00b7 done'; cls = ' ok'; }
+          else if (st === 'late') { var n = daysSince(iso);
+            txt = 'Overdue \u00b7 was due ' + fmtDay(iso) + ' (' + n + (n === 1 ? ' day' : ' days') + ' ago)'; cls = ' late'; }
+          else if (st === 'today') { txt = 'Due today'; cls = ' ok'; }
+          else txt = 'Due ' + fmtDay(iso);
+          return '<span class="unit-due' + cls + '"><b>' + txt + '</b>' +
+            (u.alt ? '<span class="alt-inline"> \u00b7 ' + esc(u.alt) + '</span>' : '') + '</span>';
+        })() +
         (u.flag ? '<span class="unit-flag">' + esc(u.flag) + '</span>' : '') +
-        (u.alt ? '<span class="unit-alt">' + esc(u.alt) + '</span>' : '') +
+        (u.alt && !SCH.due[u.id] ? '<span class="unit-alt">' + esc(u.alt) + '</span>' : '') +
         '</li>';
     });
     html += '</ul></details>';
