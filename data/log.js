@@ -9,7 +9,7 @@ window.ICBB_LOG = {
   /* Units marked complete in the SSDSI portal. Watched is not the same as
      learned — a unit only counts toward exam readiness once it scores 3. */
   watched: ["INTRO", "MOD-00", "MOD-01", "MOD-02", "MOD-03", "MOD-04", "MOD-05", "MOD-06", "MOD-07",
-            "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13", "MOD-14", "MOD-15", "MOD-16", "MOD-17"],
+            "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13", "MOD-14", "MOD-15", "MOD-16", "MOD-17", "MOD-18"],
 
   /* Unit scores, set by Claude during debrief. Absent = 0. */
   scores: {
@@ -30,20 +30,21 @@ window.ICBB_LOG = {
     "MOD-14": { s: 2, last: "2026-12-09", seen: ["2026-08-18", "2026-12-09"] },
     "MOD-15": { s: 2, last: "2026-08-18", seen: ["2026-08-18"] },
     "MOD-16": { s: 1, last: "2026-12-09", seen: ["2026-12-09"] },
-    "MOD-17": { s: 2, last: "2026-12-10", seen: ["2026-12-10"] }
+    "MOD-17": { s: 2, last: "2026-12-10", seen: ["2026-12-10"] },
+    "MOD-18": { s: 2, last: "2026-12-15", seen: ["2026-12-15"] }
   },
 
   /* Milestone status: "todo" | "active" | "done" */
   milestones: {
-    coursework: { status: "active", note: "19 of 33 units watched. Black Belt units on the schedule in data/schedule.js, finish by 15 Jan 2027." },
+    coursework: { status: "active", note: "20 of 33 units watched, on schedule. Black Belt units on the dates in data/schedule.js, finish by 15 Jan 2027." },
     exam:       { status: "todo",   note: "Locked until the coursework is done. Two attempts only." },
     project:    { status: "todo",   note: "Locked until the exam is passed. Scope it early anyway." }
   },
 
   /* What to do in the next one-hour block. */
   plan: {
-    nextUp: ["MOD-13", "MOD-14", "MOD-18"],
-    note: "Before MOD-18 (due 15 Dec): Green Belt refresher on ANOVA (MOD-13) and regression incl. R² (MOD-14) in the refresher chat, then watch MOD-18. MOD-09 and MOD-02 are also stalled below 3; fold them into the refresher next. Email SSDSI about the first 90-day extension and the Project Proposal by 18 Dec."
+    nextUp: ["MOD-09", "MOD-02", "MOD-19"],
+    note: "MOD-09 (basic statistics) and MOD-02 (project selection) have been stalled below 3 since August; clear them in the refresher chat, MOD-09 first because MOD-19 (DOE statistics, due 17 Dec) builds on it. Then watch MOD-19. Email SSDSI about the first 90-day extension and the Project Proposal by 18 Dec."
   },
 
   /* One entry per one-hour block. */
@@ -210,6 +211,16 @@ window.ICBB_LOG = {
       notes: "Watched three days ahead of the 13 Dec due date. Q1 (p=0.30 with 8 per route, colleague says no difference): correct, fail-to-reject is not proof of no difference and the small n points to low power; overstated that a high p-value itself shows low power. Worked numbers: σ=6, 5-day difference, α=0.05 gives 34% power at n=8 and needs 24 per route for 80%. Q2 (only 12 per route available): named one lever (reduce σ) with no how and no cost; the other levers (detect only a larger difference, about 7.2 days at n=12; raise α; accept lower power; collect longer) and their costs had to be given. Asked a good follow-up and correctly linked α 0.10 to 90% confidence. Q3 (intake checklist rollout): correctly chose Type I as the costlier error, but garbled the Type II definition and needed help mapping α to Type I and power to Type II. Q4 (2,000 per route, 0.6-day difference, p=0.002): correctly separated statistical from practical significance, but proposed lowering the sample size to find a bigger difference; corrected: n does not change the true difference; set the smallest meaningful difference up front and look for an input with a bigger effect. Concepts land, but each answer stops halfway: one lever, one side of the trade-off.",
       units: [
         { id: "MOD-17", from: 0, to: 2 }
+      ]
+    },
+    {
+      n: 17,
+      date: "2026-12-15",
+      minutes: 20,
+      title: "Introduction to DOE",
+      notes: "Watched on the due date. Q1 (historical Salesforce records vs deliberately assigning call/checklist): chose the designed experiment correctly with 'isolate the inputs', but gave no mechanism; confounding (coordinators chose who got calls) and randomization had to be supplied. Q2 (2x2 table: 40/25/25/24% incomplete): correct practical call, drop the call and keep the checklist, with sound labor reasoning; did not name the interaction (call worth 15 points without checklist, 1 point with it). Q3 (colleague proposes one-factor-at-a-time): identified that the call+checklist combination is never tested, but wrote that she would miss the 40-to-25 reduction (she would see it) and left out her wrong additive prediction (about 10% combined vs 24% actual) and the costs of OFAT (blind to interactions, slower, less data per estimate). He clarified afterwards that he meant the 24%; scored on what was written. Q4 (his own project: org size, reviewer case cap 8/12, program type, checklist in kickoff email): correctly picked the case cap and checklist as controllable factors and size/program type as uncontrollable, without the term (noise variables); missed what to do with them (block or stratify on them, or record them alongside the run). Same pattern as MOD-17: the choice is right, the reasoning and the second half of the answer go missing.",
+      units: [
+        { id: "MOD-18", from: 0, to: 2 }
       ]
     }
   ]
